@@ -1,0 +1,33 @@
+import { Router } from "express";
+import rateLimit from "express-rate-limit"
+import Validate from "../middleware/Validate";
+import * as AuthV  from "../validators/AuthValidators"
+import asyncHandler from "../middleware/asyncHandler";
+import * as Auth from "../controller/AuthController"
+
+
+const router = Router();
+
+
+const AuthLimiter = rateLimit({
+    windowMs: 15*60*1000,
+    limit: 50,
+    standardHeaders: true,
+    legacyHeaders:false
+});
+
+
+
+router.get("/health",(_req, res)=>{
+    res.json({status:"ok"})
+})
+
+
+router.post("/auth/register",AuthLimiter,
+    Validate(AuthV.RegisterSchema),
+    asyncHandler(Auth.register)
+
+)
+
+
+export default router;

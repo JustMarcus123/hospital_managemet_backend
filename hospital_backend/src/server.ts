@@ -11,7 +11,7 @@ async function start(){
     console.log("mongoDB connected");
 
     const server = app.listen(env.port,()=>{
-        console.log(`API running on ${env.port}`);
+        console.log(`API running on http://localhost:${env.port}/api/v1`);
     });
 
     async function shutDown(){
