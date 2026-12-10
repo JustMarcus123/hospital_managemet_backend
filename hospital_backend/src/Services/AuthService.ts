@@ -1,7 +1,7 @@
 import { Types } from "mongoose";
 import { User } from "../models/Users";
 import httpError from "../utils/httpErrors";
-import { RegisterInput } from "../validators/AuthValidators";
+import { LoginInput, RegisterInput } from "../validators/AuthValidators";
 import bcrypt from "bcryptjs"
 
 
@@ -68,5 +68,31 @@ try {
     throw error;
 }
 
+
+}
+
+export async function LoginService({
+    email,
+    password}:LoginInput):Promise<authUser>{
+
+        const user = await (User.findOne({email}));
+
+        if(!user){
+              throw new httpError(402 ,"Invalid email or password");
+        }
+
+        const isPasswordValid = await bcrypt.compare(password,
+            user.password
+        )
+
+        if(!isPasswordValid){
+            throw new httpError(401, "incorrect email or password");
+        }
+        
+        return({
+            user: publicUser(user)}
+        )
+
+        //can i create jwt authentication here? there is only one way to find out
 
 }

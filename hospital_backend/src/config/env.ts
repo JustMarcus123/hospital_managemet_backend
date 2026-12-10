@@ -14,7 +14,10 @@ const env ={
     nodeEnv: process.env.NODE_ENV || "development",
     port: Number(process.env.PORT) || 4000,
     clientOrigin: process.env.clientOrigin ||"http://localhost:5173",
-    mongoUri: requireEnv("mongoDbUri")
+    mongoUri: requireEnv("mongoDbUri"),
+    jwtAccessSecret: requireEnv("JWT_ACCESS_SECRET")
+
+
 
 }
 
