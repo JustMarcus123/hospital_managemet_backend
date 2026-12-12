@@ -4,8 +4,7 @@ import Validate from "../middleware/Validate";
 import * as AuthV  from "../validators/AuthValidators"
 import asyncHandler from "../middleware/asyncHandler";
 import * as Auth from "../controller/AuthController"
-import { validate } from "zod";
-
+import { Authenticate } from "../middleware/Authenticate";
 
 const router = Router();
 
@@ -33,6 +32,11 @@ router.post("/auth/register",AuthLimiter,
 router.post("/auth/login", AuthLimiter,
     Validate(AuthV.LoginSchema),
     asyncHandler(Auth.Login)
+)
+
+router.get("/auth/me",
+    Authenticate,
+    asyncHandler(Auth.me)
 )
 
 
