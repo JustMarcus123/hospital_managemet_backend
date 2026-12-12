@@ -96,3 +96,14 @@ export async function LoginService({
         //can i create jwt authentication here? there is only one way to find out
 
 }
+
+export async function getUserById(userId: string) :Promise<authUser>{
+
+    const data = await User.findById(userId);
+
+    if (!data) {
+    throw new httpError(404, "User not found");
+  }
+
+    return {user:publicUser(data) }
+}

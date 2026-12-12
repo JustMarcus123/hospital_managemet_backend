@@ -1,4 +1,5 @@
 import { InferSchemaType, model, Schema } from "mongoose";
+import { UserRole } from "../enum/Roles";
 
 const userSchema = new Schema({
     fullName:{
@@ -21,7 +22,7 @@ const userSchema = new Schema({
   },
   role:{
     type: String ,
-    // enum:ROLES,
+    enum:UserRole,
     required: true,
     default:"admin"
   },

@@ -3,6 +3,7 @@ import { Request, Response } from "express"
 import * as AuthService from "../Services/AuthService"
 import jwt from "jsonwebtoken"
 import env from "../config/env";
+import { AuthRequest } from "../middleware/Authenticate";
 
 
 const COOKIE_NAME = "accessToken";
@@ -40,5 +41,21 @@ export async function Login(req: Request, res:Response){
     res.status(200).json({
         user: data.user,
     })
+
+}
+
+
+export async function me(req: AuthRequest, res:Response){
+
+const userId = req.auth?.userId;
+
+if(!userId){
+    res.status(401).json({ message: "Authentication required" });
+    return;
+}
+
+const result = await AuthService.getUserById(userId)
+
+res.status(200).json(result);
 
 }
