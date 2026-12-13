@@ -1,7 +1,7 @@
 import { Types } from "mongoose";
-import { User } from "../models/Users";
-import httpError from "../utils/httpErrors";
-import { LoginInput, RegisterInput } from "../validators/AuthValidators";
+import { User } from "../../models/Users";
+import httpError from "../../utils/httpErrors";
+import { LoginInput, RegisterInput, userRegisterInput } from "../../validators/AuthValidators";
 import bcrypt from "bcryptjs"
 
 
@@ -107,3 +107,20 @@ export async function getUserById(userId: string) :Promise<authUser>{
 
     return {user:publicUser(data) }
 }
+
+
+
+
+//user management registration done by admin
+// export async function userRegisterService(
+//    { name,
+//     email,
+//     phone,
+//     role,
+//     department,
+//     status,
+//     password,}:userRegisterInput
+
+// ):Promise<>{
+
+// }
