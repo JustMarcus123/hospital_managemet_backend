@@ -2,11 +2,13 @@ import { InferSchemaType, model, Schema } from "mongoose";
 import { UserRole } from "../enum/Roles";
 
 const userSchema = new Schema({
+
     fullName:{
         type: String,
         required:true,
         trim: true
     },
+
     email:{
          type: String,
     required: true,
@@ -14,22 +16,51 @@ const userSchema = new Schema({
     lowercase: true,
     trim: true,
     },
+
+    
+      phone:{
+        type: String,
+        required:true,
+        trim: true
+    },
+
     organization:{
     type: String ,
-    // enum:ROLES,
-    required: true,
+    // required: true,
     default:"hospital"
   },
-  role:{
+
+    department:{
     type: String ,
-    enum:UserRole,
-    required: true,
+    // required: true,
     default:"admin"
   },
+
+      role:{
+        type: String ,
+        enum:[
+  "Administrator",
+  "Doctor",
+  "Nurse",
+  "Receptionist",
+  "Pharmacist",
+  "Accountant",
+  "HR Manager",
+],
+        required: true,
+        default:"admin"
+      },
     password: {
     type: String,
     required: true,
   },
+
+  status:{
+        type: String,
+        required:true,
+        trim: true
+    },
+
 
 })
 

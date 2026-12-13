@@ -1,9 +1,10 @@
 
 import { Request, Response } from "express"
-import * as AuthService from "../Services/AuthService"
+import * as AuthService from "../Services/Auth/AuthService"
 import jwt from "jsonwebtoken"
 import env from "../config/env";
 import { AuthRequest } from "../middleware/Authenticate";
+import * as UserAuthService from "../Services/Auth/AuthUserRegistrationService"
 
 
 const COOKIE_NAME = "accessToken";
@@ -58,4 +59,10 @@ const result = await AuthService.getUserById(userId)
 
 res.status(200).json(result);
 
+}
+
+
+//user management registration done by admin
+export async function userRegister(req:Request, res:Response){
+    res.status(201).json(await UserAuthService.userRegisterService(req.body))
 }

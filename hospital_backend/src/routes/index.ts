@@ -39,5 +39,13 @@ router.get("/auth/me",
     asyncHandler(Auth.me)
 )
 
+//user registration by admin only
+router.post("/auth/userRegister",
+    AuthLimiter,
+    //will add required later
+    Validate(AuthV.useRegisterSchema),
+    asyncHandler(Auth.userRegister)
+)
+
 
 export default router;

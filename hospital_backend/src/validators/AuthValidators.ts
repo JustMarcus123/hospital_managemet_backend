@@ -1,4 +1,5 @@
 import z from "zod";
+import { UserRegisterRole } from "../enum/Roles";
 
 
 export const RegisterSchema = z.object({
@@ -30,3 +31,37 @@ export const LoginSchema = z.object({
 
 
 export type LoginInput = z.infer<typeof LoginSchema>
+
+
+//user register by admin
+export const USER_ROLES = [
+  "Administrator",
+  "Doctor",
+  "Nurse",
+  "Receptionist",
+  "Pharmacist",
+  "Accountant",
+  "HR Manager",
+] as const;
+
+export const useRegisterSchema = z
+  .object({
+    fullName: z.string().trim().min(2).max(100),
+    email: z.string().trim().toLowerCase(),
+    phone: z.string().trim(),
+    role: z.enum(USER_ROLES),
+    department: z.string().trim(),
+    status: z.string().trim(),
+    password: z
+      .string()
+      .min(8, "Password must be at least 8 characters")
+      .regex(/[A-Za-z]/, "Password needs a letter")
+      .regex(/[0-9]/, "Password needs a number"),
+    confirmPassword: z.string().min(1, "Please confirm your password"),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Passwords don't match",
+    path: ["confirmPassword"],
+  });
+
+export type userRegisterInput = z.infer<typeof useRegisterSchema>;
