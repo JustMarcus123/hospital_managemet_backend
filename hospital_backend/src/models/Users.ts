@@ -1,5 +1,6 @@
 import { InferSchemaType, model, Schema } from "mongoose";
 import { UserRole } from "../enum/Roles";
+import { boolean } from "zod";
 
 const userSchema = new Schema({
 
@@ -7,6 +8,16 @@ const userSchema = new Schema({
         type: String,
         required:true,
         trim: true
+    },
+
+    gender:{
+        type: String,
+        trim:true
+    },
+
+    dateOfBirth:{
+        type: String,
+        trim:true
     },
 
     email:{
@@ -22,6 +33,60 @@ const userSchema = new Schema({
         type: String,
         required:true,
         trim: true
+    },
+
+    address:{
+       type: String,
+        trim:true
+    },
+
+    city:{
+       type: String,
+        trim:true
+    },
+
+    designation:{
+        type: String,
+        trim:true
+    },
+
+    employmentType:{
+       type: String,
+        trim:true
+    },
+
+    joiningDate:{
+       type: String,
+        trim:true
+    },
+
+    reportingManager:{
+       type: String,
+        trim:true
+    },
+
+    salary:{
+       type: String,
+        trim:true
+    },
+    workShift:{
+       type: String,
+        trim:true
+    },
+
+    emergencyName:{
+       type: String,
+        trim:true
+    },
+
+    emergencyRelation:{
+       type: String,
+        trim:true
+    },
+
+    emergencyPhone:{
+       type: String,
+        trim:true
     },
 
     organization:{
@@ -47,17 +112,21 @@ const userSchema = new Schema({
   "Accountant",
   "HR Manager",
 ],
-        required: true,
-        default:"admin"
+        // required: true,
+        default:"Receptionist"
       },
     password: {
     type: String,
-    required: true,
+    // required: true,
   },
+   mustChangePassword:{
+        type: Boolean,
+        default: false
+    },
 
   status:{
         type: String,
-        required:true,
+        // required:true,
         trim: true
     },
 

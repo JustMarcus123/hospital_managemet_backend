@@ -65,3 +65,29 @@ export const useRegisterSchema = z
   });
 
 export type userRegisterInput = z.infer<typeof useRegisterSchema>;
+
+
+
+// employee creation
+export const EmployeeRegisterSchema = z.object({
+
+  fullName:z.string().trim().min(2).max(100),
+  gender:z.string().trim(),
+  dateOfBirth:z.string().trim(),
+  email:z.string().trim(),
+  phone: z.string().trim(),
+  address: z.string().trim(),
+  city: z.string().trim(),
+  department: z.string().trim(),
+  designation:z.string().trim(),
+  employmentType:z.string().trim(),
+  joiningDate: z.string().trim(),
+  reportingManager:z.string().trim(),
+  salary: z.string().trim(),
+  workShift: z.string().trim(),
+  emergencyName:z.string().trim(),
+  emergencyPhone:z.string().trim(),
+  emergencyRelation:z.string().trim(),
+})
+
+export type EmployeeInputType = z.infer<typeof EmployeeRegisterSchema>
