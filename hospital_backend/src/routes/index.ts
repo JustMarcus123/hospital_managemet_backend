@@ -47,5 +47,13 @@ router.post("/auth/userRegister",
     asyncHandler(Auth.userRegister)
 )
 
+//router for adding employees
+router.post("/auth/employeeRegister",
+    AuthLimiter,
+    Validate(AuthV.EmployeeRegisterSchema),
+    asyncHandler(Auth.EmployeeRegister)
+    
+)
+
 
 export default router;

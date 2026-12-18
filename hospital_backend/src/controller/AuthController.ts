@@ -4,7 +4,9 @@ import * as AuthService from "../Services/Auth/AuthService"
 import jwt from "jsonwebtoken"
 import env from "../config/env";
 import { AuthRequest } from "../middleware/Authenticate";
-import * as UserAuthService from "../Services/Auth/AuthUserRegistrationService"
+import * as UserAuthService from "../Services/Auth/AuthUserRegistrationService";
+import { EmployeeRegisterService } from "../Services/Auth/AuthEmployeeService";
+
 
 
 const COOKIE_NAME = "accessToken";
@@ -65,4 +67,14 @@ res.status(200).json(result);
 //user management registration done by admin
 export async function userRegister(req:Request, res:Response){
     res.status(201).json(await UserAuthService.userRegisterService(req.body))
+}
+
+
+//employee creating 
+export async function EmployeeRegister(req: Request, res:Response){
+
+    res.status(201).json( await EmployeeRegisterService(req.body)
+
+    )
+
 }
